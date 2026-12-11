@@ -1,0 +1,423 @@
+/* ==========================================================================
+   CalcVora 3D SaaS Design System & Visual Enhancements
+   ========================================================================== */
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatChip {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 20px);
+  }
+  50% {
+    transform: translate3d(0, -10px, 20px);
+  }
+}
+
+/* Homepage 2-Column Hero Grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* 3D Hero Stage */
+.hero-3d-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 1.25rem 0.5rem;
+  perspective: 1100px;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(44px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.hero-orb-orange {
+  width: 170px;
+  height: 170px;
+  background: #ff7628;
+  top: 10%;
+  left: 8%;
+}
+
+.hero-orb-indigo {
+  width: 200px;
+  height: 200px;
+  background: #5546e8;
+  bottom: 6%;
+  right: 8%;
+}
+
+.hero-orb-cyan {
+  width: 120px;
+  height: 120px;
+  background: #06b6d4;
+  top: 42%;
+  right: 22%;
+}
+
+.calc-device-3d {
+  position: relative;
+  width: min(320px, 100%);
+  background: rgba(25, 27, 36, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 1.2rem;
+  color: #ffffff;
+  box-shadow: 0 26px 56px rgba(17, 19, 24, 0.42), 0 0 0 1px rgba(85, 70, 232, 0.25);
+  transform: rotateY(-10deg) rotateX(6deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-3d-stage:hover .calc-device-3d {
+  transform: rotateY(-4deg) rotateX(3deg) translateY(-4px);
+}
+
+.calc-device-top-glow {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--gradient-rainbow);
+}
+
+.calc-device-screen {
+  background: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.calc-device-screen-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.calc-device-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #06b6d4;
+}
+
+.calc-device-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.calc-device-value {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-device-sub {
+  font-size: 0.76rem;
+  color: #9aa3b8;
+  margin-top: 0.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.calc-device-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.calc-device-bars span {
+  display: block;
+  height: 5px;
+  border-radius: 9999px;
+}
+
+.calc-device-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.calc-key-3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 10px;
+  background: #222532;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.calc-key-3d.is-op {
+  background: rgba(85, 70, 232, 0.25);
+  color: #a5b4fc;
+}
+
+.calc-key-3d.is-eq {
+  background: #ff7628;
+  color: #ffffff;
+}
+
+/* Floating Chips around 3D Calculator */
+.float-chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+  animation: floatChip 5.5s ease-in-out infinite;
+}
+
+.float-chip-symbol {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.float-chip-1 {
+  top: 6%;
+  left: 2%;
+  animation-delay: 0s;
+}
+
+.float-chip-2 {
+  top: 14%;
+  right: 0%;
+  animation-delay: 1.2s;
+}
+
+.float-chip-3 {
+  bottom: 4%;
+  left: 4%;
+  animation-delay: 2.1s;
+}
+
+@media (max-width: 480px) {
+  .float-chip {
+    display: none;
+  }
+  .calc-device-3d {
+    transform: none;
+  }
+}
+
+/* Topic Hero Banner (Calculators, Blog, Informational Pages) */
+.topic-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-hero);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.topic-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-rainbow);
+}
+
+@media (min-width: 768px) {
+  .topic-hero {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.topic-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.topic-hero-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .topic-hero-grid {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.topic-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.topic-3d-svg {
+  filter: drop-shadow(0 14px 24px rgba(17, 19, 24, 0.16));
+}
+
+/* Result Visual Comparison Meter */
+.visual-meter {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.visual-meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.visual-meter-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+  display: flex;
+}
+
+.visual-meter-fill-primary {
+  height: 100%;
+  background: linear-gradient(90deg, #ff7628, #ec4899);
+  transition: width 0.35s ease;
+}
+
+.visual-meter-fill-accent {
+  height: 100%;
+  background: linear-gradient(90deg, #5546e8, #06b6d4);
+  transition: width 0.35s ease;
+}
+
+/* Interactive Accordion FAQ */
+.faq-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.faq-accordion-icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform 0.22s ease;
+}
+
+.faq-accordion-icon.open {
+  transform: rotate(180deg);
+}
+
+.faq-accordion-body {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  animation: fadeSlideUp 0.2s ease both;
+}
+
+/* Blog Editorial Layout */
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .article-layout {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+.article-toc {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+}
+
+/* Category Accent Borders */
+.cat-card-math {
+  border-top: 4px solid #5546e8;
+}
+
+.cat-card-datetime {
+  border-top: 4px solid #06b6d4;
+}
+
+.cat-card-money {
+  border-top: 4px solid #ff7628;
+}
