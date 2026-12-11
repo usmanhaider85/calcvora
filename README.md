@@ -29,9 +29,14 @@ npm run build
 ## Deployment
 
 ### Cloudflare Pages (Preferred)
-- Build command: `npm run build`
-- Build output directory: `dist`
-- SPA routing and asset caching are preconfigured via `public/_redirects` and `public/_headers`.
+Create a **Cloudflare Pages** project (do **not** use Cloudflare Workers `npx wrangler deploy`):
+- **Framework preset:** React (Vite)
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Root directory:** `/`
+- **Production branch:** `main`
+- **Manual CLI deploy (Pages):** `npx wrangler pages deploy dist --project-name=calcvora`
+- Asset caching is preconfigured via `public/_headers`, and all 33 public routes + `404.html` are statically prerendered in `dist/`.
 
 ### Netlify
 - Preconfigured via `netlify.toml` (`npm run build`, publish `dist`, SPA redirect + asset headers).

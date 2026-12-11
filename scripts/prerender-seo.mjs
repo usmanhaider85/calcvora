@@ -24,7 +24,15 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function buildRouteHtml({ routePath, title, description, h1, type = 'website', schema = null }) {
+function buildRouteHtml({
+  routePath,
+  title,
+  description,
+  h1,
+  type = 'website',
+  noindex = false,
+  schema = null
+}) {
   const fullTitle = title.includes('CalcVora') ? title : `${title} | CalcVora`;
   const canonicalUrl = `${BASE_URL}${routePath === '/' ? '/' : routePath}`;
 
@@ -37,7 +45,7 @@ function buildRouteHtml({ routePath, title, description, h1, type = 'website', s
 
   const seoTags = [
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
-    `<meta name="robots" content="index, follow" />`,
+    `<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}" />`,
     `<meta property="og:site_name" content="CalcVora" />`,
     `<meta property="og:title" content="${escapeHtml(fullTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
@@ -179,3 +187,14 @@ for (const route of allRoutes) {
 }
 
 console.log(`Prerendered SEO HTML for ${allRoutes.length} routes in dist/.`);
+
+// Generate dist/404.html for Cloudflare Pages native 404 handling
+const notFoundHtml = buildRouteHtml({
+  routePath: '/404',
+  title: 'Page Not Found (404)',
+  description: 'The page you requested could not be found on CalcVora.',
+  h1: 'Page Not Found',
+  noindex: true
+});
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+console.log('Generated dist/404.html.');
